@@ -20,6 +20,8 @@ def main() -> int:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
+    # No trailing newline: the file must stay exactly 103 bytes, and a
+    # newline would make it 104 and break the one-sentence contract.
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(JOKE)
     return 0
